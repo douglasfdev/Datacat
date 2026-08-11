@@ -12,7 +12,7 @@ public static class ApplicationDependencyInjectionLayer
     {
         #region Command Handlers
         
-        services.AddTransient<ICommandHandler<LoggerCommand.CreateLogStruct, LogStruct>, CreateLoggerHandler>();
+        services.AddTransient<ICommandHandler<LoggerCommand.FindLoggerByCorrelationId, LogStruct>, FindByCorrelationId>();
 
         #endregion
 

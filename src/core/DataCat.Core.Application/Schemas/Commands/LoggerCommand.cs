@@ -6,5 +6,5 @@ namespace DataCat.Core.Application.Schemas.Commands;
 
 public abstract class LoggerCommand
 {
-    public record CreateLogStruct(string Type, string Environment, Log Logger, ELevel Level) : Message, ICommand;
+    public record FindLoggerByCorrelationId(string CorrelationId) : Message, ICommand;
 }

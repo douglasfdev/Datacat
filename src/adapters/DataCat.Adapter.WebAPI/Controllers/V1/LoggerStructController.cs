@@ -10,18 +10,13 @@ namespace DataCat.Adapter.WebAPI.Controllers.V1;
 [ApiController]
 [Route("api/v{version:apiVersion}/[controller]/[action]")]
 [ApiVersion("1.0")]
-public class LoggerStructController(ICommandHandler<LoggerCommand.CreateLogStruct, LogStruct> createLoggerHandler): ControllerBase
+public class LoggerStructController(ICommandHandler<LoggerCommand.FindLoggerByCorrelationId, LogStruct> createLoggerHandler): ControllerBase
 {
     [HttpPost]
-    public async Task<IActionResult> Create([FromBody] LoggerCommand.CreateLogStruct request, CancellationToken cancellationToken)
+    public async Task<IActionResult> Create([FromBody] LoggerCommand.FindLoggerByCorrelationId request, CancellationToken cancellationToken)
     {
         var result = await createLoggerHandler.HandleAsync(request, cancellationToken);
 
-        return StatusCode(result.StatusCode, result.Data);
+        return StatusCode(result.StatusCode, result);
     }
-}
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
 }

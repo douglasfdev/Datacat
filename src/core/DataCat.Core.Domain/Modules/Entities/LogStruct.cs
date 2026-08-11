@@ -1,12 +1,12 @@
+using DataCat.Core.Domain.Aggregates;
 using DataCat.Core.Domain.Enums;
-using DataCat.Core.Domain.Modules.Entities.Extensions;
 
 namespace DataCat.Core.Domain.Modules.Entities;
 
-public class LogStruct : BaseEntity
+public class LogStruct : AggregateRoot
 {
-    public string Type { get; set; } = string.Empty;
-    public TimeOnly OccurredAt { get; set; } = TimeOnly.FromDateTime(DateTime.Now);
+    public string Source { get; set; } = string.Empty;
+    public DateTime OccurredAt { get; set; } = DateTime.Now;
     public Ulid Tenant { get; set; } = Ulid.Empty;
     public Log Log { get; set; } = new();
     public string Environment { get; set; } = string.Empty;

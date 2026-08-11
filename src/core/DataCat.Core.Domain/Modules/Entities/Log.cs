@@ -1,9 +1,9 @@
-using DataCat.Core.Domain.Modules.Entities.Extensions;
+using DataCat.Core.Domain.Aggregates;
 
 namespace DataCat.Core.Domain.Modules.Entities;
 
-public class Log : BaseEntity
+public class Log : AggregateRoot
 {
-    public string Text { get; set; }
-    public string Object { get; set; }
+    public string Text { get; set; } = string.Empty;
+    public string? Object { get; set; }
 }
