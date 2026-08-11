@@ -12,10 +12,10 @@ namespace DataCat.Adapter.WebAPI.Controllers.V1;
 [ApiVersion("1.0")]
 public class LoggerStructController(ICommandHandler<LoggerCommand.FindLoggerByCorrelationId, LogStruct> createLoggerHandler): ControllerBase
 {
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] LoggerCommand.FindLoggerByCorrelationId request, CancellationToken cancellationToken)
+    [HttpGet("{correlationId}")]
+    public async Task<IActionResult> FindByCorrelationId(string correlationId, CancellationToken cancellationToken)
     {
-        var result = await createLoggerHandler.HandleAsync(request, cancellationToken);
+        var result = await createLoggerHandler.HandleAsync(new LoggerCommand.FindLoggerByCorrelationId(correlationId), cancellationToken);
 
         return StatusCode(result.StatusCode, result);
     }

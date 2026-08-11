@@ -6,9 +6,9 @@ namespace DataCat.Core.Domain.Services;
 
 public class LoggerService(IDatabaseGenericRepository<LogStruct> _repository) : ILoggerSerivce
 {
-    public async Task<LogStruct?> GetLoggerByCorrelationId(Ulid correlationId)
+    public async Task<LogStruct?> GetLoggerByCorrelationId(Ulid correlationId, CancellationToken cancellationToken)
     {
-        var logger = await _repository.GetByPredicateAsync(x => x.CorrelationId == correlationId);
+        var logger = await _repository.GetByPredicateAsync(x => x.CorrelationId == correlationId, cancellationToken);
         var query = _repository.GetQueryable();
         var result = query.Select(x => x.Log).FirstOrDefault(x => x.CorrelationId == correlationId);
 

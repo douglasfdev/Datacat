@@ -45,9 +45,9 @@ public sealed class DatabaseRead<T>(DatabaseReadContext _context): IDatabaseRead
         return new PagedResponse<T>(items, totalItems, pageNumber, pageSize);
     }
 
-    public async Task<T?> GetByPredicateAsync(Expression<Func<T, bool>> predicate)
+    public async Task<T?> GetByPredicateAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken)
     {
-        var entity = await _dbSet.FirstOrDefaultAsync(predicate);
+        var entity = await _dbSet.FirstOrDefaultAsync(predicate, cancellationToken);
         return entity?.IsDeleted == true ? null : entity;
     }
 }

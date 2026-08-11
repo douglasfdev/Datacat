@@ -1,0 +1,31 @@
+﻿services:
+  psql:
+    image: postgres:alpine3.23
+    restart: always
+    environment:
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: datacat
+    ports:
+      - 5432:5432
+    networks:
+      - datacat
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "username", "-d", "datacat" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      
+networks:
+  datacat:
+    driver: bridge
+
+#volumes:
+#  redis_insight_data:
+#  rabbitmq_data:
+#  clickhouse_data:
