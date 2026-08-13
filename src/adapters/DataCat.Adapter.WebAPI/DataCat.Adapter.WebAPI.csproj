@@ -15,7 +15,7 @@
     <ItemGroup>
       <ProjectReference Include="..\..\core\DataCat.Core.Application\DataCat.Core.Application.csproj" />
       <ProjectReference Include="..\DataCat.Adapter.Caching\DataCat.Adapter.Caching.csproj" />
-      <ProjectReference Include="..\DataCat.Adapters.Database\DataCat.Adapters.Database.csproj" />
+      <ProjectReference Include="..\DataCat.Adapters.Infrastructure\DataCat.Adapters.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

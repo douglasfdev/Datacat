@@ -21,6 +21,19 @@
       timeout: 5s
       retries: 5
       
+  mongodb:
+    image: mongo:7.0.23
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: username
+      MONGO_INITDB_ROOT_PASSWORD: password
+    ports:
+      - 27017:27017
+    networks:
+      - datacat
+    volumes:
+      - /data/db
+
 networks:
   datacat:
     driver: bridge

@@ -1,6 +1,6 @@
 using DataCat.Adapter.Caching;
 using DataCat.Adapter.WebAPI.Configuration;
-using DataCat.Adapters.Database;
+using DataCat.Adapters.Infrastructure;
 using DataCat.Core.Application;
 using DataCat.Core.Domain;
 
@@ -19,6 +19,7 @@ public static class DependencyInjection
         services.AddApplicationLayer();
         services.AddCacheLayer();
         services.AddDatabaseLayer(configuration);
+        services.AddNoSqlLayer();
 
         #endregion
     }
