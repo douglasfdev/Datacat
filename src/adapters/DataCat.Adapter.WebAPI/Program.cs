@@ -1,3 +1,4 @@
+using DataCat.Adapter.GraphQL;
 using DataCat.Adapter.WebAPI.Middlewares;
 using DataCat.Core.Common.Configurations;
 
@@ -15,4 +16,5 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.MapControllers();
+app.MapGraphQlAdapter();
 app.Run();

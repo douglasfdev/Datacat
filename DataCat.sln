@@ -27,6 +27,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		docker-compose.yaml = docker-compose.yaml
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataCat.Adapter.GraphQL", "src\adapters\DataCat.Adapter.GraphQL\DataCat.Adapter.GraphQL.csproj", "{69CDC948-70E9-4639-8D38-D59B8D84A5A5}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,6 +44,7 @@ Global
 		{06529F2C-BFC8-49FD-AE56-7EF663CFF3AD} = {1E3BF6FB-FD5C-4C23-814D-258F736FBBFA}
 		{CDA342F0-38B6-4D60-A702-48A358B7AD7F} = {1DD99AAF-5EF2-4B32-9C5F-63A5F20ED4CF}
 		{D1520F2A-D734-4D04-BA2A-3BC89AB46245} = {1DD99AAF-5EF2-4B32-9C5F-63A5F20ED4CF}
+		{69CDC948-70E9-4639-8D38-D59B8D84A5A5} = {1DD99AAF-5EF2-4B32-9C5F-63A5F20ED4CF}
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{B073CE82-A533-40E6-8D62-62BC292E5C52}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
@@ -68,5 +71,9 @@ Global
 		{D1520F2A-D734-4D04-BA2A-3BC89AB46245}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D1520F2A-D734-4D04-BA2A-3BC89AB46245}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D1520F2A-D734-4D04-BA2A-3BC89AB46245}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69CDC948-70E9-4639-8D38-D59B8D84A5A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69CDC948-70E9-4639-8D38-D59B8D84A5A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69CDC948-70E9-4639-8D38-D59B8D84A5A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69CDC948-70E9-4639-8D38-D59B8D84A5A5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

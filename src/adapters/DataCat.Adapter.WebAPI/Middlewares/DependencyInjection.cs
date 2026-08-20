@@ -1,4 +1,5 @@
 using DataCat.Adapter.Caching;
+using DataCat.Adapter.GraphQL;
 using DataCat.Adapter.WebAPI.Configuration;
 using DataCat.Adapters.Infrastructure;
 using DataCat.Core.Application;
@@ -20,6 +21,7 @@ public static class DependencyInjection
         services.AddCacheLayer();
         services.AddDatabaseLayer(configuration);
         services.AddNoSqlLayer();
+        services.AddGraphQlAdapter();
 
         #endregion
     }
