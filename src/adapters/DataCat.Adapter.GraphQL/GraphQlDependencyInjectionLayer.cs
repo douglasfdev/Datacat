@@ -18,6 +18,8 @@ public static class GraphQlDependencyInjectionLayer
 
         services
             .AddGraphQLServer()
+            .AddQueryType(d => d.Name("Query"))
+            // .AddMutationType(d => d.Name("Mutation"))
             .RegisterGraphQlTypesFromAssemblies(assembliesToScan)
             .AddErrorFilter<GraphQlErrorFilter>()
             .ModifyOptions(o =>
@@ -68,7 +70,7 @@ internal class TypeExtensionRegistrar : IGraphQLTypeRegistrar
     public void RegisterTypes(IRequestExecutorBuilder builder, Type[] types)
     {
         var typeExtensions = types
-            .Where(t => t.IsClass && !t.IsAbstract)
+            .Where(t => t.IsClass && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .Where(t => t.GetCustomAttributes<ExtendObjectTypeAttribute>().Any())
             .ToArray();
 
@@ -84,7 +86,7 @@ internal class ObjectTypeRegistrar : IGraphQLTypeRegistrar
     public void RegisterTypes(IRequestExecutorBuilder builder, Type[] types)
     {
         var objectTypes = types
-            .Where(t => t.IsClass && !t.IsAbstract)
+            .Where(t => t.IsClass && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .Where(t => IsBaseType(t, typeof(ObjectType<>)))
             .ToArray();
 
@@ -114,7 +116,7 @@ internal class ScalarTypeRegistrar : IGraphQLTypeRegistrar
     public void RegisterTypes(IRequestExecutorBuilder builder, Type[] types)
     {
         var scalarTypes = types
-            .Where(t => t.IsClass && !t.IsAbstract)
+            .Where(t => t.IsClass && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .Where(t => IsScalarType(t))
             .ToArray();
 
@@ -149,7 +151,7 @@ internal class InputObjectTypeRegistrar : IGraphQLTypeRegistrar
     public void RegisterTypes(IRequestExecutorBuilder builder, Type[] types)
     {
         var inputTypes = types
-            .Where(t => t.IsClass && !t.IsAbstract)
+            .Where(t => t.IsClass && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .Where(t => IsBaseType(t, typeof(InputObjectType<>)))
             .ToArray();
 
@@ -179,7 +181,7 @@ internal class EnumTypeRegistrar : IGraphQLTypeRegistrar
     public void RegisterTypes(IRequestExecutorBuilder builder, Type[] types)
     {
         var enumTypes = types
-            .Where(t => t.IsClass && !t.IsAbstract)
+            .Where(t => t.IsClass && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .Where(t => IsBaseType(t, typeof(EnumType<>)))
             .ToArray();
 
@@ -209,7 +211,7 @@ internal class InterfaceTypeRegistrar : IGraphQLTypeRegistrar
     public void RegisterTypes(IRequestExecutorBuilder builder, Type[] types)
     {
         var interfaceTypes = types
-            .Where(t => t.IsClass && !t.IsAbstract)
+            .Where(t => t.IsClass && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .Where(t => IsBaseType(t, typeof(InterfaceType<>)))
             .ToArray();
 

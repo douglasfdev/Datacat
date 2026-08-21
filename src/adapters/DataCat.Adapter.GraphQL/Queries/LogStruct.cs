@@ -6,7 +6,7 @@ using HotChocolate.Types;
 
 namespace DataCat.Adapter.GraphQL.Queries;
 
-[ExtendObjectType("LogStruct")]
+[ExtendObjectType("Query")]
 public class LogStruct
 {
     public async Task<ApiResult<Core.Domain.Modules.Entities.LogStruct>> FindByCorrelationId(
