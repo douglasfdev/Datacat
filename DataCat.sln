@@ -3,6 +3,12 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9CD2B52F-95CD-4C0A-A1B0-2F73EE984277}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "docs", "docs", "{573ADEF8-98FD-4D1E-BAC6-663996224065}"
+	ProjectSection(SolutionItems) = preProject
+		docs\cqrs.png = docs\cqrs.png
+		docs\graphql-usage.md = docs\graphql-usage.md
+		docs\hexagonal-arch.png = docs\hexagonal-arch.png
+		docs\pyramid-tests.png = docs\pyramid-tests.png
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "adapters", "adapters", "{1DD99AAF-5EF2-4B32-9C5F-63A5F20ED4CF}"
 EndProject
