@@ -1,6 +1,6 @@
 using System.Text;
 using System.Text.Json;
-using DataCat.Core.Application.Ports.Handlers;
+using DataCat.Core.Domain.Contracts.Envelopes;
 using DataCat.Core.Domain.Contracts.Services;
 using DataCat.Core.Domain.Modules.Events.Envelopes;
 using Microsoft.Extensions.Logging;
@@ -13,7 +13,7 @@ namespace DataCat.Core.Application.Ports.EventSourcing;
 /// </summary>
 public class LoggerOutboxHandler(
     ILogger<LoggerOutboxHandler> logger,
-    ILoggerSerivce service
+    ILoggerService service
 ) : IOutboxHandler
 {
     public bool CanHandle(string messageType)

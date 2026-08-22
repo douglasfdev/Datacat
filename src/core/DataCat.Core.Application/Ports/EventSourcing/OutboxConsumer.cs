@@ -1,4 +1,3 @@
-using DataCat.Core.Application.Ports.Handlers;
 using DataCat.Core.Domain.Contracts.Envelopes;
 using DataCat.Core.Domain.Contracts.Repositories;
 using DataCat.Core.Domain.Modules.Events.Envelopes;

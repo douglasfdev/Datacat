@@ -8,7 +8,7 @@ namespace DataCat.Core.Common.Broker;
 public static class WolverineExtensions
 {
     /// <summary>
-    /// Declara todos os exchanges e suas bindings configurados no appsettings.
+    /// Declara todos os exchanges e a suas bindings configurados no appsettings.
     /// </summary>
     public static RabbitMqTransportExpression DeclareExchanges(this RabbitMqTransportExpression transport)
     {
@@ -31,7 +31,7 @@ public static class WolverineExtensions
     }
 
     /// <summary>
-    /// Configura listeners para todas as filas de um exchange espec�fico.
+    /// Configura listeners para todas as filas de um exchange específico.
     /// </summary>
     public static WolverineOptions ListenToExchangeQueues(
         this WolverineOptions opts,
@@ -42,7 +42,7 @@ public static class WolverineExtensions
 
         var exchange = exchanges.FirstOrDefault(e =>
                            e.Process.Equals(exchangeProcess, StringComparison.OrdinalIgnoreCase))
-                       ?? throw new InvalidOperationException($"Exchange '{exchangeProcess}' n�o encontrado.");
+                       ?? throw new InvalidOperationException($"Exchange '{exchangeProcess}' não encontrado.");
 
         for (var i = 0; i < exchange.Queues.Count; i++)
         {
@@ -56,7 +56,7 @@ public static class WolverineExtensions
     }
     
     /// <summary>
-    /// Configura publishers para todos os exchanges usando a conven��o de routing.
+    /// Configura publishers para todos os exchanges usando a convenção de routing.
     /// </summary>
     public static WolverineOptions RegisterTopicRouters(this WolverineOptions opts)
     {
@@ -65,7 +65,6 @@ public static class WolverineExtensions
 
         foreach (var exchange in exchanges)
         {
-            // Configura publisher para o exchange
             opts.PublishAllMessages().ToRabbitExchange(exchange.Name.ToLowerInvariant());
         }
 

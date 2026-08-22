@@ -37,6 +37,7 @@
       <PackageReference Include="WolverineFx.Http" Version="6.27.1" />
       <PackageReference Include="WolverineFx.RabbitMQ" Version="6.27.1" />
       <PackageReference Include="WolverineFx.Redis" Version="6.27.1" />
+      <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.27.1" />
     </ItemGroup>
 
 </Project>

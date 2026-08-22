@@ -1,6 +1,6 @@
-using DataCat.Core.Application.Ports.Handlers;
-using DataCat.Core.Application.Responses;
-using DataCat.Core.Application.Schemas.Queries;
+using DataCat.Core.Domain.Handlers;
+using DataCat.Core.Domain.Responses;
+using DataCat.Core.Domain.Services.Queries;
 using HotChocolate;
 using HotChocolate.Types;
 

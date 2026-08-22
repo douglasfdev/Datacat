@@ -1,4 +1,4 @@
-namespace DataCat.Core.Application.Ports.Handlers;
+namespace DataCat.Core.Domain.Contracts.Envelopes;
 
 /// <summary>
 /// Interface genérica para estratégias de consumo de eventos do Outbox Pattern.

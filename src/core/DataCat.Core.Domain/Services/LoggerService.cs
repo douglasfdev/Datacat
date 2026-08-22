@@ -1,10 +1,13 @@
+using System.Text.Json;
 using DataCat.Core.Domain.Contracts.Repositories;
 using DataCat.Core.Domain.Contracts.Services;
 using DataCat.Core.Domain.Modules.Entities;
+using DataCat.Core.Domain.Modules.Events.Envelopes;
+using DataCat.Core.Domain.Services.Commands;
 
 namespace DataCat.Core.Domain.Services;
 
-public class LoggerService(IDatabaseGenericRepository<LogStruct> _repository) : ILoggerSerivce
+public class LoggerService(IDatabaseGenericRepository<LogStruct> _repository, INoSqlRepository<OutboxEnvelope> _noSqlRepository) : ILoggerService
 {
     public async Task<LogStruct?> GetLoggerByCorrelationId(Ulid correlationId, CancellationToken cancellationToken)
     {
@@ -17,5 +20,12 @@ public class LoggerService(IDatabaseGenericRepository<LogStruct> _repository) : 
         logger?.Log = result;
         
         return logger;
+    }
+    
+    public async Task<LogStruct> CreateLogger(LogStruct logStruct, CancellationToken cancellationToken)
+    {
+        var outbox = new OutboxEnvelope(true, 2, JsonSerializer.SerializeToUtf8Bytes(logStruct), typeof(LoggerCommand.CreateLogger).AssemblyQualifiedName, DateTime.UtcNow, status: "pending");
+        await _noSqlRepository.AddAsync(outbox, cancellationToken);
+        return logStruct;
     }
 }

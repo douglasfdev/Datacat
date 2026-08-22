@@ -1,8 +1,10 @@
 using DataCat.Core.Application.Ports.EventSourcing;
-using DataCat.Core.Application.Ports.Handlers;
 using DataCat.Core.Application.Schemas.Modules.Logger;
-using DataCat.Core.Application.Schemas.Queries;
+using DataCat.Core.Domain.Contracts.Envelopes;
+using DataCat.Core.Domain.Handlers;
 using DataCat.Core.Domain.Modules.Entities;
+using DataCat.Core.Domain.Services.Commands;
+using DataCat.Core.Domain.Services.Queries;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace DataCat.Core.Application;
@@ -13,7 +15,7 @@ public static class ApplicationDependencyInjectionLayer
     {
         #region Outbox Pattern Configuration
         
-        services.AddSingleton<IOutboxEventDispatcher, OutboxEventDispatcher>();
+        services.AddScoped<IOutboxEventDispatcher, OutboxEventDispatcher>();
         
         services.AddTransient<OutboxConsumer>();
         
@@ -23,13 +25,13 @@ public static class ApplicationDependencyInjectionLayer
 
         #region Command Handlers
         
-        services.AddTransient<ICommandHandler<LoggerQuery.FindLoggerByCorrelationId, LogStruct>, FindByCorrelationId>();
+        services.AddTransient<ICommandHandler<LoggerCommand.CreateLogger, string>, CreateLoggerStruct>();
 
         #endregion
 
         #region Query Handlers
 
-        // services.AddTransient<IQueryHandler<ProductQueries.GetProductById, Product>, GetProductByIdHandler>();
+        services.AddTransient<IQueryHandler<LoggerQuery.FindLoggerByCorrelationId, LogStruct>, FindByCorrelationId>();
 
         #endregion
     }

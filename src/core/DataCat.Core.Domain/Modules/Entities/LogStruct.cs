@@ -11,4 +11,14 @@ public class LogStruct : AggregateRoot
     public Log Log { get; set; } = new();
     public string Environment { get; set; } = string.Empty;
     public ELevel Levels { get; set; }
+
+    public static LogStruct Create(string source, Log log, string environment, ELevel levels, Ulid? tenant = null)
+        => new()
+        {
+            Source = source,
+            Log = log,
+            Environment = environment,
+            Levels = levels,
+            Tenant = tenant ?? Ulid.Empty
+        };
 }

@@ -22,7 +22,7 @@ public class DatabaseGenericRepository<T>(
     public async Task<T?> GetByPredicateAsync(Expression<Func<T, bool>> predicate, CancellationToken cancellationToken) => 
         await readRepository.GetByPredicateAsync(predicate, cancellationToken);
 
-    public async Task AddAsync(T entity) => await writeRepository.AddAsync(entity);
+    public async Task AddAsync(T entity, CancellationToken cancellationToken) => await writeRepository.AddAsync(entity, cancellationToken);
     public async Task AddRangeAsync(IEnumerable<T> entities)
     {
         await writeRepository.AddRangeAsync(entities);

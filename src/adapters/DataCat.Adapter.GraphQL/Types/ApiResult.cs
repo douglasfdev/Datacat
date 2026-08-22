@@ -1,4 +1,4 @@
-using DataCat.Core.Application.Responses;
+using DataCat.Core.Domain.Responses;
 using HotChocolate.Types;
 
 namespace DataCat.Adapter.GraphQL.Types;

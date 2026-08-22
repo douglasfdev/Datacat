@@ -21,9 +21,9 @@ public class DatabaseWrite<T>(DatabaseWriteContext _context) : IDatabaseWriteRep
         }
     }
 
-    public async Task AddAsync(T entity)
+    public async Task AddAsync(T entity, CancellationToken cancellationToken)
     {
-        await _dbSet.AddAsync(entity);
+        await _dbSet.AddAsync(entity, cancellationToken);
     }
 
     public async Task AddRangeAsync(IEnumerable<T> entities)

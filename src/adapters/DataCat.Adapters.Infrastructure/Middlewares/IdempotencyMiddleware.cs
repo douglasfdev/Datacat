@@ -29,9 +29,10 @@ public static class IdempotencyMiddleware
     public static async Task After(
         Envelope envelope, 
         IMongoContext context, 
-        INoSqlRepository<InboxMessage> inboxRepo)
+        INoSqlRepository<InboxMessage> inboxRepo,
+        CancellationToken cancellationToken)
     {
-        await inboxRepo.AddAsync(new InboxMessage(DateTime.UtcNow, false, 0));
+        await inboxRepo.AddAsync(new InboxMessage(DateTime.UtcNow, false, 0), cancellationToken);
 
         if (context.Session is { IsInTransaction: true })
         {

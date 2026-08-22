@@ -1,6 +1,6 @@
 using DataCat.Core.Domain.Modules.Events.Envelopes;
 
-namespace DataCat.Core.Application.Ports.Handlers;
+namespace DataCat.Core.Domain.Contracts.Envelopes;
 
 /// <summary>
 /// Interface para handlers específicos de eventos do Outbox Pattern.

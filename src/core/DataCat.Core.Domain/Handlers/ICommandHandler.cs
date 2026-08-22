@@ -1,7 +1,6 @@
-using DataCat.Core.Application.Abstractions.Contracts;
-using DataCat.Core.Application.Responses;
+using DataCat.Core.Domain.Responses;
 
-namespace DataCat.Core.Application.Ports.Handlers;
+namespace DataCat.Core.Domain.Handlers;
 
 public interface ICommandHandler<in TCommand, TResult>
 {

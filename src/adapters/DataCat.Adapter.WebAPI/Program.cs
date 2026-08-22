@@ -8,8 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.InitializeEnvironments();
 builder.Services.AddDependencies(builder.Configuration);
 
+builder.Host.UseServiceBus(builder.Environment, x => x.Discovery.DisableConventionalDiscovery());
 var app = builder.Build();
-builder.Host.UseServiceBus(app.Environment, x => x.Discovery.DisableConventionalDiscovery());
 
 if (app.Environment.IsDevelopment())
 {

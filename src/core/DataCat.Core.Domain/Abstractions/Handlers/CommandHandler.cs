@@ -1,8 +1,8 @@
-using DataCat.Core.Application.Abstractions.Contracts;
-using DataCat.Core.Application.Ports.Handlers;
-using DataCat.Core.Application.Responses;
+using DataCat.Core.Domain.Abstractions.Contracts;
+using DataCat.Core.Domain.Handlers;
+using DataCat.Core.Domain.Responses;
 
-namespace DataCat.Core.Application.Abstractions.Handlers;
+namespace DataCat.Core.Domain.Abstractions.Handlers;
 
 public abstract class CommandHandler<TCommand, TResult> : ICommandHandler<TCommand, TResult> where TCommand : ICommand
 {

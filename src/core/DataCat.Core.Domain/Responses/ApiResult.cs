@@ -1,4 +1,4 @@
-namespace DataCat.Core.Application.Responses;
+namespace DataCat.Core.Domain.Responses;
 
 public sealed record ApiResult<T>(
     bool IsSuccess,

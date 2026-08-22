@@ -8,6 +8,6 @@ public static class DomainDependencyInjectionLayer
 {
     public static void AddDomainLayer(this IServiceCollection services)
     {
-        services.AddTransient<ILoggerSerivce, LoggerService>();
+        services.AddTransient<ILoggerService, LoggerService>();
     }
 }

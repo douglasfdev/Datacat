@@ -1,4 +1,4 @@
-namespace DataCat.Core.Application.Abstractions.Contracts;
+namespace DataCat.Core.Domain.Abstractions.Contracts;
 
 public abstract record Message : ICommand
 {

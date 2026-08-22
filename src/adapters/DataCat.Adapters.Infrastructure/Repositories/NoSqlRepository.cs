@@ -60,15 +60,15 @@ public class NoSqlRepository<TEntity>(INoSqlContext context) : INoSqlRepository<
             .FirstOrDefaultAsync();
     }
 
-    public async Task AddAsync(TEntity entity)
+    public async Task AddAsync(TEntity entity, CancellationToken cancellationToken)
     {
         if (HasSession)
         {
-            await GetCollection().InsertOneAsync(context.Session, entity);
+            await GetCollection().InsertOneAsync(context.Session, entity, cancellationToken: cancellationToken);
         }
         else
         {
-            await GetCollection().InsertOneAsync(entity);
+            await GetCollection().InsertOneAsync(entity, cancellationToken);
         }
     }
 
