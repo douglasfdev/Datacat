@@ -20,7 +20,7 @@
       interval: 5s
       timeout: 5s
       retries: 5
-      
+  
   mongodb:
     image: mongo:7.0.23
     restart: always
@@ -33,12 +33,33 @@
       - datacat
     volumes:
       - /data/db
+        
+  rabbitmq:
+    image: rabbitmq:3.9-management-alpine
+    restart: always
+    ports:
+      - 5672:5672
+      - 15672:15672
+    networks:
+      - datacat
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    depends_on:
+      - mongodb
 
 networks:
   datacat:
     driver: bridge
 
-#volumes:
+volumes:
+  rabbitmq_data:
 #  redis_insight_data:
-#  rabbitmq_data:
 #  clickhouse_data:
