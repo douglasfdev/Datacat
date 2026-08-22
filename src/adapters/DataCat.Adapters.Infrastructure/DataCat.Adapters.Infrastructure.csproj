@@ -10,8 +10,4 @@
       <ProjectReference Include="..\..\core\DataCat.Core.Common\DataCat.Core.Common.csproj" />
     </ItemGroup>
 
-    <ItemGroup>
-      <Folder Include="Modules\Broker\Policies\" />
-    </ItemGroup>
-
 </Project>
